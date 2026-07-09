@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#0b1622" />
+  <title>Mecha Chameleon — 3D Online Battle</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A6%8E%3C/text%3E%3C/svg%3E" />
+
+  <!-- Three.js is vendored locally (vendor/three.module.js) so the game needs
+       no CDN at runtime — it loads fast and works on flaky mobile networks. -->
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "./vendor/three.module.js"
+    }
+  }
+  </script>
+</head>
+<body>
+  <!-- ===== 3D canvas ===== -->
+  <canvas id="game-canvas"></canvas>
+
+  <!-- ===== HUD (in-game overlay) ===== -->
+  <div id="hud" class="hidden">
+    <div class="hud-top">
+      <div class="hp-wrap">
+        <div class="hp-label">YOU</div>
+        <div class="hp-bar"><div id="hp-self" class="hp-fill self"></div></div>
+      </div>
+      <div id="round-status" class="round-status">CONNECTING…</div>
+      <div class="hp-wrap right">
+        <div class="hp-label">RIVAL</div>
+        <div class="hp-bar"><div id="hp-rival" class="hp-fill rival"></div></div>
+      </div>
+    </div>
+
+    <div id="net-badge" class="net-badge">◍ offline</div>
+
+    <!-- Mobile touch controls -->
+    <div id="touch-controls">
+      <div id="joystick" class="joystick">
+        <div id="joystick-knob" class="joystick-knob"></div>
+      </div>
+      <div class="action-cluster">
+        <button id="btn-camo" class="action-btn camo" aria-label="Camouflage">
+          <span class="glyph">◐</span><span class="cd" id="cd-camo"></span>
+        </button>
+        <button id="btn-tongue" class="action-btn tongue" aria-label="Tongue strike">
+          <span class="glyph">➤</span><span class="cd" id="cd-tongue"></span>
+        </button>
+        <button id="btn-jump" class="action-btn jump" aria-label="Jump">
+          <span class="glyph">⤒</span>
+        </button>
+      </div>
+    </div>
+
+    <div id="banner" class="banner hidden"></div>
+  </div>
+
+  <!-- ===== Lobby / connection menu ===== -->
+  <div id="menu" class="menu">
+    <div class="menu-card">
+      <h1 class="title">🦎 MECHA&nbsp;CHAMELEON</h1>
+      <p class="subtitle">3D online duel · peer-to-peer · TURN-relayed</p>
+
+      <div id="menu-home" class="menu-panel">
+        <button id="btn-host" class="big-btn host">HOST A DUEL</button>
+        <button id="btn-join" class="big-btn join">JOIN A DUEL</button>
+        <button id="btn-solo" class="big-btn solo">TRAINING (SOLO)</button>
+      </div>
+
+      <!-- HOST flow -->
+      <div id="menu-host" class="menu-panel hidden">
+        <p class="step">1. Share your <b>invite code</b> with your rival.</p>
+        <textarea id="host-offer" class="code-box" readonly placeholder="Generating invite…"></textarea>
+        <button id="btn-copy-offer" class="mini-btn">📋 Copy invite code</button>
+        <p class="step">2. Paste the <b>answer code</b> they send back.</p>
+        <textarea id="host-answer" class="code-box" placeholder="Paste rival's answer code here…"></textarea>
+        <button id="btn-accept-answer" class="mini-btn go">✔ Connect</button>
+        <button class="mini-btn back" data-back>← Back</button>
+      </div>
+
+      <!-- JOIN flow -->
+      <div id="menu-join" class="menu-panel hidden">
+        <p class="step">1. Paste the <b>invite code</b> from the host.</p>
+        <textarea id="join-offer" class="code-box" placeholder="Paste host's invite code here…"></textarea>
+        <button id="btn-make-answer" class="mini-btn go">Generate answer</button>
+        <p class="step">2. Send this <b>answer code</b> back to the host.</p>
+        <textarea id="join-answer" class="code-box" readonly placeholder="Answer appears here…"></textarea>
+        <button id="btn-copy-answer" class="mini-btn">📋 Copy answer code</button>
+        <button class="mini-btn back" data-back>← Back</button>
+      </div>
+
+      <div id="menu-status" class="menu-status"></div>
+    </div>
+    <div class="foot">Move with the joystick · <b>➤</b> tongue-strike · <b>◐</b> camouflage · <b>⤒</b> jump</div>
+  </div>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
